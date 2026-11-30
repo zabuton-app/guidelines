@@ -25,6 +25,7 @@ The English version is the source of truth. A Japanese translation is available 
 - [10 Writing Language](10-language.md) — Repository artifacts are in English, plus the list of exceptions written in Japanese
 - [11 E2E Testing](11-e2e-testing.md) — E2E tests run on Xvfb, pinned to X11
 - [12 Mascot](12-mascot.md) — Role of the official character, where its assets live, and which variant to use per background
+- [13 Network Features](13-network.md) — Rules for outgoing requests and for accepting connections from other devices
 
 ## Core Principles
 
