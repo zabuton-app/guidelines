@@ -5,9 +5,9 @@ Implement the settings screen as a routed modal ([02 Navigation](02-navigation.m
 ## Modal Dimensions
 
 - Overlay: `fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm`
-- Panel: `relative flex h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`
+- Panel: `relative flex h-[85vh] w-full max-w-[60rem] flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`. Wide enough for a section to put two columns side by side (meguri's remote access: the choices on the left, the QR code on the right)
 - Header: title + a close button at the right end (`X` icon, with "Close (Esc)" as its `title`). Fixed with `border-b border-border bg-bg px-4 py-2.5`
-- Body: `mx-auto flex max-w-2xl flex-col gap-8` inside a `ScrollArea` (`min-h-0 flex-1`, `viewportClassName="p-4 pb-6"`)
+- Body: `flex flex-col gap-8` inside a `ScrollArea` (`min-h-0 flex-1`, `viewportClassName="p-4 pb-6"`), using the panel's full width
 
 ## Section Order
 

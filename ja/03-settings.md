@@ -5,9 +5,9 @@
 ## モーダル寸法
 
 - オーバーレイ: `fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm`
-- パネル: `relative flex h-[85vh] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`
+- パネル: `relative flex h-[85vh] w-full max-w-[60rem] flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`。セクションの中で2列に並べられる幅にする（巡のリモートアクセスでは、左に選択肢、右にQRコード）
 - ヘッダー: タイトル + 右端に閉じるボタン（`X` アイコン、`title` に「閉じる (Esc)」）。`border-b border-border bg-bg px-4 py-2.5` で固定
-- 本文: `ScrollArea`（`min-h-0 flex-1`、`viewportClassName="p-4 pb-6"`）内に `mx-auto flex max-w-2xl flex-col gap-8`
+- 本文: `ScrollArea`（`min-h-0 flex-1`、`viewportClassName="p-4 pb-6"`）内に `flex flex-col gap-8`。パネルの幅をそのまま使う
 
 ## セクション順序
 
