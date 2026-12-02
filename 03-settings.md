@@ -15,7 +15,7 @@ The default is a single scrolling stack of sections. The order is fixed as follo
 
 1. Language
 2. App-specific settings (meguri: Scenes / Keybinding, etc.)
-3. Appearance (light / dark)
+3. Appearance (light / dark / system)
 4. Theme (theme family selection)
 5. Update (only for apps with automatic update checks)
 6. Support (donation link, optional)
@@ -49,7 +49,7 @@ Every section follows the same row pattern: label + description on the left, con
 ## Control Selection Criteria
 
 - **A list of choices** (language, presets, etc.): the Radix-based `Select` (`@/components/ui/select`)
-- **A binary choice** (light / dark): a segmented toggle. Selected is `bg-primary text-primary-foreground`, unselected is `bg-bg text-muted hover:text-fg`. With icons (`Sun` / `Moon`)
+- **A choice among a few fixed values** (light / dark / system): a segmented toggle. Selected is `bg-primary text-primary-foreground`, unselected is `bg-bg text-muted hover:text-fg`. With icons (`Sun` / `Moon` / `Monitor`). System follows the OS setting, also while the app is open; picking Light or Dark anywhere else (a header toggle, the command menu) leaves System. A new install starts on System
 - **Theme family**: a card grid (`grid grid-cols-1 gap-2 sm:grid-cols-2`). Each card has six color swatches (semantic tokens passed through `deriveTokens()`; see the theme preview in [04 Theme](04-theme.md)) + the family name, and the selected card gets `border-primary ring-1 ring-primary` + a `Check` icon
 - **Free-form multi-line text** (meguri: AI tag vocabulary): a full-width `textarea` with `font-mono text-xs`, `resize-y`, `spellCheck={false}`, and an `aria-label` with the same text as the label
 - **A continuous value** (meguri: AI threshold): a full-width `input type="range"`. Show the current value at the right end of the label row in `font-mono`. A native range already has `role="slider"` and arrow key handling, so do not build a custom one

@@ -15,7 +15,7 @@
 
 1. Language（言語）
 2. アプリ固有の設定（巡: Scenes / Keybinding 等）
-3. Appearance（ライト / ダーク）
+3. Appearance（ライト / ダーク / システム）
 4. Theme（テーマファミリー選択）
 5. Update（自動更新があるアプリのみ）
 6. Support（寄付リンク、任意）
@@ -49,7 +49,7 @@
 ## コントロールの選択基準
 
 - **選択肢がリスト**（言語、プリセット等）: Radix ベースの `Select`（`@/components/ui/select`）
-- **二者択一**（ライト / ダーク）: セグメントトグル。選択中は `bg-primary text-primary-foreground`、非選択は `bg-bg text-muted hover:text-fg`。アイコン（`Sun` / `Moon`）付き
+- **少数の決まった値からの選択**（ライト / ダーク / システム）: セグメントトグル。選択中は `bg-primary text-primary-foreground`、非選択は `bg-bg text-muted hover:text-fg`。アイコン（`Sun` / `Moon` / `Monitor`）付き。システムはOSの設定に従い、アプリを開いている間の変更にも追従する。ほかの場所（ヘッダーの切り替え、コマンドメニュー）でライトかダークを選ぶとシステムは外れる。新規インストールはシステムから始める
 - **テーマファミリー**: カードグリッド（`grid grid-cols-1 gap-2 sm:grid-cols-2`）。各カードに 6 色スウォッチ（`deriveTokens()` を通したセマンティックトークン。[04 テーマ](04-theme.md)のテーマプレビュー参照）+ ファミリー名、選択中は `border-primary ring-1 ring-primary` + `Check` アイコン
 - **自由記述の複数行**（巡: AI のタグ語彙）: 全幅の `textarea`。`font-mono text-xs`・`resize-y`・`spellCheck={false}`・`aria-label` にラベルと同じ文言
 - **連続値**（巡: AI のしきい値）: 全幅の `input type="range"`。現在値はラベル行の右端に `font-mono` で表示する。ネイティブの range は `role="slider"` と矢印キー操作を最初から持つので、独自実装しない

@@ -41,7 +41,7 @@ Every app supports the following 12 families as the main themes. Each family mus
 
 ## Switching and Persistence
 
-- Dark mode is implemented by switching the `<html data-theme="<id>">` attribute, not by `prefers-color-scheme`. Each scheme has `appearance: "light" | "dark"`, and `setMode` switches between the pair within a family
+- Dark mode is implemented by switching the `<html data-theme="<id>">` attribute, not by styling on `prefers-color-scheme`. Each scheme has `appearance: "light" | "dark"`, and `setMode` switches between the pair within a family. Under the System appearance, `prefers-color-scheme` only decides which member of the pair is applied (its change event switches it); the colors still come from `data-theme`. The boot script reads a mirror of the pair so the first paint already matches the OS
 - Persistence uses `localStorage` (key: `<app>.theme`, e.g. `meguri.theme`)
 - To prevent FOUC, load `public/theme-boot.js` in the `<head>` of `index.html` and apply `data-theme` before the first paint
 

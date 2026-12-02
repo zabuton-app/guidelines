@@ -41,7 +41,7 @@ base16 スキーム → --c-*（実行時 CSS 変数） → --color-*（Tailwind
 
 ## 切替と永続化
 
-- ダークモードは `prefers-color-scheme` ではなく `<html data-theme="<id>">` 属性の切替で実現する。各スキームは `appearance: "light" | "dark"` を持ち、`setMode` でファミリー内ペアを切り替える
+- ダークモードは `prefers-color-scheme` によるスタイルではなく `<html data-theme="<id>">` 属性の切替で実現する。各スキームは `appearance: "light" | "dark"` を持ち、`setMode` でファミリー内ペアを切り替える。外観が「システム」のときは、`prefers-color-scheme` はペアのどちらを当てるかを決めるだけ（変更イベントで切り替える）で、色は引き続き `data-theme` から来る。起動時のスクリプトはペアの写しを読み、最初の描画からOSの設定に合わせる
 - 永続化は `localStorage`（キー: `<app>.theme`、例 `meguri.theme`）
 - FOUC 対策として `public/theme-boot.js` を `index.html` の `<head>` で読み込み、初回描画前に `data-theme` を適用する
 
