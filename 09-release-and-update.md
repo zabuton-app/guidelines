@@ -7,12 +7,12 @@
 
 ### Distribution Channels
 
-Each app is expected to be distributed through the following three channels, and optionally through APT.
+Each app is expected to be distributed through the following three channels, and optionally through APT and RPM.
 
 1. **GitHub Release** (the `zabuton-app/<app>` repository) — The primary channel. Binaries for every platform are distributed here
 2. **AUR** (Arch User Repository) — For Linux. The package name is `<app>-bin`, registered as a binary package that takes the AppImage from the GitHub Release as its `source`. Declare `provides=('<app>')` / `conflicts=('<app>')`, and fetch the LICENSE from the raw URL of the corresponding release tag. The PKGBUILD is maintained in the `<app>-bin/` directory (e.g. [meguri-bin](https://github.com/zabuton-app/meguri-bin/blob/master/PKGBUILD))
 3. **Microsoft Store** — For Windows. The Store handles updates for Store-distributed builds (see the destination branching described below)
-4. **APT** (optional) — For Debian, Ubuntu and their derivatives. The shared repository [zabuton-app/apt](https://github.com/zabuton-app/apt) serves the amd64 `.deb` of each app's latest stable release: its workflow rebuilds and signs the index when a new one is published, and the `.deb` files stay in the app's own releases. To add an app, add its repository name to `APPS` in that workflow; the app needs only an amd64 `.deb` among its release assets. APT builds open the GitHub release page on a new version notification, like any other non-Store build
+4. **APT and RPM** (optional) — For Debian and Ubuntu (APT), and Fedora and openSUSE (dnf / zypper). The shared repository [zabuton-app/packages](https://github.com/zabuton-app/packages) serves the x86-64 `.deb` and `.rpm` of each app's latest stable release: its workflow rebuilds and signs the indexes when a new release is published, and the packages stay in the app's own releases. To add an app, add its repository name to `APPS` in that workflow; the app needs an amd64 `.deb` and an x86_64 `.rpm` among its release assets (the electron-builder `deb` and `rpm` targets). Builds installed this way open the GitHub release page on a new version notification, like any other non-Store build
 
 ## In-App Update Checks (Required for Electron Apps)
 

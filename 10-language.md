@@ -2,7 +2,7 @@
 
 ## Principle
 
-**Every artifact that remains in a repository is written in English.** The zabuton series is published as OSS and is distributed through public channels (GitHub Release / AUR / Microsoft Store, and optionally APT), so everything is unified in a language that developers visiting the repositories can read.
+**Every artifact that remains in a repository is written in English.** The zabuton series is published as OSS and is distributed through public channels (GitHub Release / AUR / Microsoft Store, and optionally APT and RPM), so everything is unified in a language that developers visiting the repositories can read.
 
 This covers all of the following.
 
