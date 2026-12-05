@@ -7,11 +7,12 @@
 
 ### 配布チャネル
 
-各アプリは以下の 3 チャネルでの配布を前提とする。
+各アプリは以下の 3 チャネルでの配布を前提とし、APT での配布を任意で加える。
 
 1. **GitHub Release**（`zabuton-app/<app>` リポジトリ） — 基本チャネル。全プラットフォームのバイナリをここで配布する
 2. **AUR**（Arch User Repository） — Linux 向け。パッケージ名は `<app>-bin` とし、GitHub Release の AppImage を `source` に取るバイナリパッケージとして登録する。`provides=('<app>')` / `conflicts=('<app>')` を宣言し、LICENSE は該当リリースタグの raw URL から取得する。PKGBUILD は `<app>-bin/` ディレクトリで管理する（例: [meguri-bin](https://github.com/zabuton-app/meguri-bin/blob/master/PKGBUILD)）
 3. **Microsoft Store** — Windows 向け。Store 配布ビルドの更新は Store が担う（後述の誘導先分岐を参照）
+4. **APT**（任意） — Debian・Ubuntu とその派生向け。共有リポジトリ [zabuton-app/apt](https://github.com/zabuton-app/apt) が、各アプリの最新の安定版の amd64 `.deb` を配る。新しい版が公開されるとワークフローが索引を作り直して署名し、`.deb` 本体は各アプリのリリースに置いたままにする。アプリを追加するには、そのワークフローの `APPS` にリポジトリ名を足す。アプリ側はリリースのアセットに amd64 の `.deb` があればよい。APT 版の新バージョン通知は、Store 以外のビルドと同じく GitHub のリリースページへ誘導する
 
 ## アプリ内の更新確認（Electron アプリ必須）
 
