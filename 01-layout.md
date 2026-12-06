@@ -16,6 +16,7 @@ Every app uses a two-column structure: left rail + content.
 - **Exception**: An app with no navigation items, where the rail would hold only the logo and the settings button, may drop the left rail and consolidate everything into a single top bar. In that case, put the logo at the left end and the app-wide actions (settings button, etc.) at the right end
   - Even when there are multiple screens, this exception applies if there is no navigation back and forth between them and the transition is linear
   - In an app that already has a vertical tool palette inside the content area, adding a rail would put two vertical strips with different meanings side by side. That is exactly the confusion this chapter is meant to prevent, so the exception takes priority
+  - Without the rail there is no frame for the title bar to share a color with: an app that draws its own title bar gives it, and a status bar along the bottom, the app's background color (`bg-bg`), not `chrome`. The title bar and the toolbar below it read as one strip; a status bar keeps its `border-t border-border` line
 
 ## Left Rail (Slack Style)
 
