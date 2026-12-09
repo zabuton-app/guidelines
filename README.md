@@ -16,7 +16,7 @@ The English version is the source of truth. A Japanese translation is available 
 - [01 Layout](01-layout.md) — App shell (left rail + content), logo placement, and tray icon
 - [02 Navigation](02-navigation.md) — Conventions for routing and routed modals
 - [03 Settings Screen](03-settings.md) — Settings modal dimensions, section structure, and row pattern
-- [04 Theme](04-theme.md) — Base16 color system and required themes
+- [04 Theme](04-theme.md) — Base16 color system, required themes, and CSS themes
 - [05 Components](05-components.md) — Shared UI components and rail button specs
 - [06 About and Licensing](06-about-and-licensing.md) — Required items in the About section
 - [07 i18n](07-i18n.md) — Translation key naming conventions and the Provider API shape

@@ -52,3 +52,15 @@ The theme cards on the settings screen show swatches of **six semantic tokens** 
 Derived values are used instead of raw palette slots because the swatches must match the colors actually used in the UI. Some upstream base16 schemes have non-monotonic ramps or repurpose slots as accents, so lining up the raw values would not let users judge, before switching, the chrome colors (hairlines, secondary text) that become invisible in some themes.
 
 The source of truth for the implementation is `PREVIEW_TOKENS` in meguri's [`src/routes/Settings/index.tsx`](https://github.com/zabuton-app/meguri/blob/main/src/routes/Settings/index.tsx).
+
+## CSS Themes
+
+On top of the built-in themes, every app can load user stylesheets: a **CSS theme** picked from a themes folder, and a **`custom.css`** layered over it. A look that does not fit the 12 base16 families (kizami's Candy, with thick borders, hard shadows and a rounded typeface) is offered as a CSS theme, not as an app-specific built-in theme. The built-in theme list stays the same across the series.
+
+meguri is the reference implementation, and its [docs/theming.md](https://github.com/zabuton-app/meguri/blob/main/docs/theming.md) is the user-facing model for each app's own page.
+
+- **Layers**, from bottom to top: the built-in theme, the CSS theme, `custom.css`. Picking a built-in theme again turns the CSS theme off
+- **Themes folder**: `<userData>/themes/`, opened from a button in the Theme section of the settings. A `.css` file there appears in the theme list after the built-in themes, named by the `@name` line in its header comment (the file name otherwise), and applies again on every save
+- **`custom.css`**: `<userData>/custom.css`, created from a commented template on first open (never overwriting an existing file), with an on/off switch in the settings
+- **Public API**: the `--c-*` color variables, `data-appearance` on `<html>`, and the `data-slot` values the app documents for its own parts. Each app keeps the list in its `docs/theming.md`, and calls out changes to it in the release notes. Anything else (Tailwind classes, DOM structure) may change without notice
+- **Sample themes**: kept as files in `docs/themes/` and listed in `docs/theming.md`, not bundled with the app. An app that turns a former built-in look into a CSS theme may ship that file once, to migrate users who had it selected (copy it into the themes folder and select it)
