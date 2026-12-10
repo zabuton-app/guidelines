@@ -8,6 +8,7 @@ Implement the settings screen as a routed modal ([02 Navigation](02-navigation.m
 - Panel: `relative flex h-[85vh] w-full max-w-[60rem] flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`. Wide enough for a section to put two columns side by side (meguri's remote access: the choices on the left, the QR code on the right)
 - Header: title + a close button at the right end (`X` icon, with "Close (Esc)" as its `title`). Fixed with `border-b border-border bg-bg px-4 py-2.5`
 - Body: `flex flex-col gap-8` inside a `ScrollArea` (`min-h-0 flex-1`, `viewportClassName="p-4 pb-6"`), using the panel's full width
+- Exception: kizami is a frameless tray popup whose own title bar is the drag region, so the overlay starts below the title bar (`top` at the title bar's height) and leaves it uncovered. The overlay pads `p-2` and the panel fills it (`h-full w-full`) instead of `h-[85vh] max-w-[60rem]`. At the 280px minimum window width a row may wrap its control under the label (`flex-wrap` on the row, the control in `ml-auto shrink-0`)
 
 ## Section Order
 
@@ -37,7 +38,7 @@ Even when splitting into tabs, keep the following.
 Every section follows the same row pattern: label + description on the left, control on the right.
 
 ```tsx
-<section className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-4 py-3">
+<section className="flex items-center justify-between gap-3 border-b border-border py-3">
   <div className="flex flex-col">
     <span className="text-sm font-semibold text-bright-fg">{/* label */}</span>
     <span className="text-xs text-muted">{/* description */}</span>

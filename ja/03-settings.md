@@ -8,6 +8,7 @@
 - パネル: `relative flex h-[85vh] w-full max-w-[60rem] flex-col overflow-hidden rounded-xl border border-border bg-bg shadow-2xl`。セクションの中で2列に並べられる幅にする（巡のリモートアクセスでは、左に選択肢、右にQRコード）
 - ヘッダー: タイトル + 右端に閉じるボタン（`X` アイコン、`title` に「閉じる (Esc)」）。`border-b border-border bg-bg px-4 py-2.5` で固定
 - 本文: `ScrollArea`（`min-h-0 flex-1`、`viewportClassName="p-4 pb-6"`）内に `flex flex-col gap-8`。パネルの幅をそのまま使う
+- 例外: 刻は枠なしのトレイのポップアップで、自前のタイトルバーがドラッグ領域になる。そのためオーバーレイはタイトルバーの下から始め（`top`をタイトルバーの高さにする）、タイトルバーを覆わない。オーバーレイに`p-2`の余白を取り、パネルは`h-[85vh] max-w-[60rem]`の代わりに`h-full w-full`でその中を埋める。ウィンドウの最小幅280pxでは、行のコントロールをラベルの下に折り返してよい（行に`flex-wrap`、コントロールは`ml-auto shrink-0`）
 
 ## セクション順序
 
@@ -37,7 +38,7 @@
 各セクションは「左にラベル + 説明、右にコントロール」の行パターンで統一する。
 
 ```tsx
-<section className="flex items-center justify-between gap-3 rounded-md border border-border bg-surface px-4 py-3">
+<section className="flex items-center justify-between gap-3 border-b border-border py-3">
   <div className="flex flex-col">
     <span className="text-sm font-semibold text-bright-fg">{/* ラベル */}</span>
     <span className="text-xs text-muted">{/* 説明 */}</span>
